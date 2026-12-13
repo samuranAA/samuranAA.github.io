@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;800&display=swap" rel="stylesheet" />
   <script>
     (() => {
       const root = document.documentElement;
@@ -67,7 +67,7 @@
       --text: 24px;
       --line: 33.6px;
       --tracking: -0.36px;
-      --measure: 600px;
+      --measure: 840px;
       --gap: 32px;
       --dot: 14px;
       --peek: 0px;
@@ -253,7 +253,7 @@
     .letter-photo {
       margin: calc(var(--gap) * 0.25) auto calc(var(--gap) * 0.75);
       width: 100%;
-      max-width: 420px;
+      max-width: 520px;
       position: relative;
       cursor: pointer;
     }
@@ -478,45 +478,54 @@
 
     .logos-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-rows: 92px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 128px;
       gap: 12px;
     }
 
     .logo-tile {
-      height: 92px;
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: #fafafa;
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      height: 128px;
+      padding: 24px 22px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--dot-spring);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--dot-spring);
     }
 
     .logo-tile:hover {
-      background: #f5f5f7;
-      border-color: rgba(0, 0, 0, 0.12);
+      border-color: rgba(0, 0, 0, 0.14);
+      box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.25);
       transform: translateY(-1px);
     }
 
     .logo-tile img {
       display: block;
-      max-width: 100%;
-      max-height: 44px;
       width: auto;
       height: auto;
+      max-width: 100%;
+      max-height: 58px;
       object-fit: contain;
     }
 
-    .logo-tile.is-tall img {
-      max-height: 50px;
+    .logo-tile.is-wide img { max-height: 44px; }
+    .logo-tile.is-tall img { max-height: 70px; }
+
+    .logo-avs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1f2a14;
+      font-family: 'Manrope', 'Inter', sans-serif;
+      line-height: 1.05;
+      text-align: left;
     }
 
-    .logo-tile.is-wide img {
-      max-height: 34px;
-    }
+    .logo-avs img { max-height: 40px !important; width: auto; }
+    .logo-avs small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: #4b5a36; }
+    .logo-avs span { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
 
     .logos-more-wrap {
       display: grid;
@@ -940,26 +949,22 @@
 
       .logos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: 84px;
+        grid-auto-rows: 104px;
         gap: 10px;
       }
 
       .logo-tile {
-        height: 84px;
-        padding: 16px;
+        height: 104px;
+        padding: 18px 16px;
       }
 
-      .logo-tile img {
-        max-height: 38px;
-      }
-
-      .logo-tile.is-tall img {
-        max-height: 44px;
-      }
-
-      .logo-tile.is-wide img {
-        max-height: 28px;
-      }
+      .logo-tile img { max-height: 46px; }
+      .logo-tile.is-wide img { max-height: 34px; }
+      .logo-tile.is-tall img { max-height: 56px; }
+      .logo-avs { gap: 8px; }
+      .logo-avs img { max-height: 32px !important; }
+      .logo-avs small { font-size: 10px; }
+      .logo-avs span { font-size: 13px; }
 
       .thesis-item {
         padding: 20px 0;
@@ -1057,14 +1062,14 @@
             <p class="logos-heading">Компании, с&nbsp;которыми работал</p>
 
             <div class="logos-grid">
-              <div class="logo-tile" title="НИУ ВШЭ">
+              <div class="logo-tile is-wide" title="НИУ ВШЭ">
                 <img src="assets/logos/hse.svg" alt="НИУ ВШЭ" loading="lazy" />
               </div>
               <div class="logo-tile" title="РАНХиГС">
                 <img src="assets/logos/ranepa.svg" alt="РАНХиГС" loading="lazy" />
               </div>
-              <div class="logo-tile is-wide" title="АльфаСтрахование-ОМС">
-                <img src="assets/logos/alfastrahoms.svg" alt="АльфаСтрахование-ОМС" loading="lazy" />
+              <div class="logo-tile is-wide" title="АльфаСтрахование">
+                <img src="assets/logos/alfastrah.svg" alt="АльфаСтрахование" loading="lazy" />
               </div>
               <div class="logo-tile is-wide" title="TOPSTRETCHING">
                 <img src="assets/logos/topstretching.png" alt="TOPSTRETCHING" loading="lazy" />
@@ -1072,62 +1077,44 @@
               <div class="logo-tile" title="КАН АВТО">
                 <img src="assets/logos/kanavto.svg" alt="КАН АВТО" loading="lazy" />
               </div>
-              <div class="logo-tile is-tall" title="Школа корпоративного управления (ШКУ)">
-                <img src="assets/logos/shku.png" alt="Школа корпоративного управления" loading="lazy" />
+              <div class="logo-tile" title="Ассоциация «Время собственности»">
+                <div class="logo-avs">
+                  <img src="assets/logos/vremya-sobstvennosti-mark.svg" alt="" />
+                  <div><small>Ассоциация</small><span>Время собственности</span></div>
+                </div>
+              </div>
+              <div class="logo-tile is-wide" title="NEIC">
+                <img src="assets/logos/neic.png" alt="NEIC" loading="lazy" />
+              </div>
+              <div class="logo-tile is-wide" title="Clothia">
+                <img src="assets/logos/clothia.png" alt="Clothia" loading="lazy" />
               </div>
             </div>
 
             <div class="logos-more-wrap" id="logosMore" aria-hidden="true">
               <div class="logos-more-inner">
                 <div class="logos-grid">
-                  <div class="logo-tile" title="Papa Grill">
-                    <img src="assets/logos/papagrill.svg" alt="Papa Grill" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-tall" title="Kalinka Laser Pro">
-                    <img src="assets/logos/kalinkalaser.png" alt="Kalinka Laser Pro" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-wide" title="Clothia">
-                    <img src="assets/logos/clothia.png" alt="Clothia" loading="lazy" />
-                  </div>
-                  <div class="logo-tile" title="CanSchool">
-                    <img src="assets/logos/canschool.svg" alt="CanSchool" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-wide" title="Стоматолог Рядом">
-                    <img src="assets/logos/stomatolog_ryadom.svg" alt="Стоматолог Рядом" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-wide" title="NEIC">
-                    <img src="assets/logos/neic.png" alt="NEIC" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-wide" title="ДонПлот">
-                    <img src="assets/logos/donplot.png" alt="ДонПлот" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-tall" title="TopStar Dance">
-                    <img src="assets/logos/topstardance.png" alt="TopStar Dance" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-wide" title="Lab Space">
-                    <img src="assets/logos/labspace.png" alt="Lab Space" loading="lazy" />
-                  </div>
-                  <div class="logo-tile" title="Ukrasa">
-                    <img src="assets/logos/ukrasa.svg" alt="Ukrasa" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-wide" title="Metodist.online">
-                    <img src="assets/logos/metodist.svg" alt="Metodist.online" loading="lazy" />
-                  </div>
-                  <div class="logo-tile" title="RXB Shoes">
-                    <img src="assets/logos/rxbshoes.png" alt="RXB Shoes" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-tall" title="SashaPetit">
-                    <img src="assets/logos/sashapetit.png" alt="SashaPetit" loading="lazy" />
-                  </div>
-                  <div class="logo-tile is-wide" title="Barett Service">
-                    <img src="assets/logos/barettservice.svg" alt="Barett Service" loading="lazy" />
-                  </div>
+              <div class="logo-tile is-tall" title="Kalinka Laser Pro">
+                <img src="assets/logos/kalinkalaser.png" alt="Kalinka Laser Pro" loading="lazy" />
+              </div>
+              <div class="logo-tile is-wide" title="CanSchool">
+                <img src="assets/logos/canschool.svg" alt="CanSchool" loading="lazy" />
+              </div>
+              <div class="logo-tile is-wide" title="Донская Плотилия">
+                <img src="assets/logos/donplot.png" alt="Донская Плотилия" loading="lazy" />
+              </div>
+              <div class="logo-tile is-tall" title="TopStar Dance">
+                <img src="assets/logos/topstardance.png" alt="TopStar Dance" loading="lazy" />
+              </div>
+              <div class="logo-tile is-wide" title="L.A.B Space">
+                <img src="assets/logos/labspace.png" alt="L.A.B Space" loading="lazy" />
+              </div>
                 </div>
               </div>
             </div>
 
             <button class="logos-toggle" type="button" id="logosToggle" aria-expanded="false" aria-controls="logosMore">
-              <span id="logosToggleText">Показать ещё 14&nbsp;компаний</span>
+              <span id="logosToggleText">Показать ещё 5&nbsp;компаний</span>
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M3.5 6 8 10.5 12.5 6"></path>
               </svg>
@@ -1407,7 +1394,7 @@
           logosToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
           logosMore.setAttribute('aria-hidden', open ? 'false' : 'true');
           if (logosToggleText) {
-            logosToggleText.textContent = open ? 'Свернуть' : 'Показать ещё 14\u00A0компаний';
+            logosToggleText.textContent = open ? 'Свернуть' : 'Показать ещё 5\u00A0компаний';
           }
           setTimeout(onScroll, 220);
           setTimeout(onScroll, 420);
