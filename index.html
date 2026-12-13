@@ -130,7 +130,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--gap);
-      padding-bottom: calc(var(--island-bottom) + 44px + 120px);
+      padding-bottom: 48px;
       position: relative;
     }
 
@@ -413,44 +413,379 @@
       margin-top: calc(12px - var(--gap));
     }
 
-    /* ================= KEY FACTS GRID (2x2) ================= */
-    .facts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin: 8px 0;
+    /* ================= BLOCK 3: INTERACTIVE BENTO (MICHAEL PUMO STYLE) ================= */
+    .bento-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px calc(var(--island-bottom) + 44px + 100px);
     }
 
-    .fact-card {
-      padding: 24px;
-      border-radius: 16px;
-      background: #fafafa;
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: #f5f5f7;
       border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 24px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s var(--dot-spring);
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.35s var(--dot-spring), box-shadow 0.35s ease;
     }
 
-    .facts-grid.is-active .fact-card {
-      background: #f5f5f7;
-      border-color: rgba(0, 0, 0, 0.1);
+    .bento-card:hover {
+      border-color: rgba(0, 0, 0, 0.12);
+      box-shadow: 0 16px 40px -28px rgba(0, 0, 0, 0.18);
     }
 
-    .fact-value {
-      font-size: clamp(26px, 3vw, 32px);
+    .bento-left {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      min-height: 440px;
+    }
+
+    .bento-center {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      min-height: 440px;
+    }
+
+    .bento-right-top {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .bento-right-bottom {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .bento-lead {
+      font-size: clamp(24px, 2.2vw, 30px);
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.18;
       letter-spacing: -0.03em;
       color: var(--ink);
     }
 
-    .fact-label {
-      font-size: 16px;
+    .bento-sub {
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text-inactive);
+    }
+
+    .bento-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 9999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: transform 0.25s var(--dot-spring), opacity 0.2s ease;
+    }
+
+    .bento-cta:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    .bento-cta:active {
+      transform: scale(0.97);
+    }
+
+    .bento-clock-date {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-inactive);
+      margin-bottom: 4px;
+    }
+
+    .bento-clock-time {
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    /* Center carousel */
+    .bento-slides {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .bento-slide {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      flex: 1;
+      animation: slide-in 0.35s var(--ease-arrive);
+    }
+
+    .bento-slide.is-current {
+      display: flex;
+    }
+
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bento-quote {
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .bento-meta-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bento-meta-sub {
+      margin-top: 3px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-inactive);
+    }
+
+    .bento-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+    }
+
+    .bento-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bento-dot-btn {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: width 0.25s var(--dot-spring), background-color 0.2s ease;
+    }
+
+    .bento-dot-btn.is-current {
+      width: 20px;
+      background: var(--ink);
+    }
+
+    .bento-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bento-arrow {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 9999px;
+      background: #ffffff;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--dot-spring), border-color 0.2s ease;
+    }
+
+    .bento-arrow:hover {
+      border-color: rgba(0, 0, 0, 0.22);
+      transform: scale(1.05);
+    }
+
+    .bento-arrow:active {
+      transform: scale(0.94);
+    }
+
+    .bento-arrow svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Right top: Roles & 200M */
+    .bento-card-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .bento-card-desc {
+      margin-top: 6px;
+      font-size: 14px;
       font-weight: 400;
       line-height: 1.45;
-      letter-spacing: -0.01em;
       color: var(--text-inactive);
+    }
+
+    .role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-pill {
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--dot-spring);
+    }
+
+    .role-pill:hover {
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .role-pill.is-selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* Right bottom: interactive frame tile (Pumo-style) */
+    .frame-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0 4px;
+    }
+
+    .frame-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1.5px solid #2563eb;
+      background: rgba(37, 99, 235, 0.04);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s var(--dot-spring);
+    }
+
+    .frame-box:hover {
+      transform: scale(1.03);
+    }
+
+    .frame-handle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+    }
+
+    .frame-handle.tl { top: -4px; left: -4px; }
+    .frame-handle.tr { top: -4px; right: -4px; }
+    .frame-handle.bl { bottom: -4px; left: -4px; }
+    .frame-handle.br { bottom: -4px; right: -4px; }
+
+    .frame-tag {
+      position: absolute;
+      bottom: -22px;
+      right: -2px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 960px) {
+      .bento-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .bento-left {
+        grid-column: 1;
+        grid-row: 1;
+        min-height: 320px;
+      }
+      .bento-center {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 320px;
+      }
+      .bento-right-top {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .bento-right-bottom {
+        grid-column: 2;
+        grid-row: 2;
+      }
+    }
+
+    @media (max-width: 719px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .bento-left,
+      .bento-center,
+      .bento-right-top,
+      .bento-right-bottom {
+        grid-column: 1;
+        grid-row: auto;
+        min-height: auto;
+      }
+      .bento-card {
+        padding: 22px;
+        border-radius: 20px;
+      }
     }
 
     /* ================= THESES LIST (EXPANDABLE) ================= */
@@ -884,30 +1219,103 @@
           </figure>
 
           <p class="focus-item" data-section="О себе">Предприниматель, маркетолог, исследователь.</p>
-
-          <div class="facts-grid focus-item" data-section="Главное">
-            <div class="fact-card">
-              <div class="fact-value">7&nbsp;лет</div>
-              <div class="fact-label">в&nbsp;маркетинге и&nbsp;бизнесе с&nbsp;начала 2020&nbsp;года</div>
-            </div>
-            <div class="fact-card">
-              <div class="fact-value">200&nbsp;млн&nbsp;₽</div>
-              <div class="fact-label">выручки в&nbsp;разных ролях: свои проекты, партнёрство, коммерческий директор</div>
-            </div>
-            <div class="fact-card">
-              <div class="fact-value">Агентство</div>
-              <div class="fact-label">создал и&nbsp;продал «Атлант Медиа»</div>
-            </div>
-            <div class="fact-card">
-              <div class="fact-value">10&nbsp;онлайн-школ</div>
-              <div class="fact-label">запустил за&nbsp;время работы</div>
-            </div>
-          </div>
         </div>
       </div>
 
       <div class="letter-spacer" aria-hidden="true"></div>
     </div>
+
+    <!-- Блок 3: интерактивная бенто-сетка (вдохновлено michaelpumo.com) -->
+    <section class="bento-section focus-item" data-section="Главное" aria-label="Главное обо мне">
+      <div class="bento-grid">
+        <!-- Левая высокая карточка: кто я + кнопка + живое время -->
+        <div class="bento-card bento-left">
+          <div>
+            <div class="bento-lead">Предприниматель, маркетолог, исследователь.</div>
+            <p class="bento-sub">7&nbsp;лет в&nbsp;маркетинге и&nbsp;бизнесе с&nbsp;начала 2020&nbsp;года.</p>
+          </div>
+          <a class="bento-cta" href="https://t.me/muzafarov" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+          <div>
+            <div class="bento-clock-date" id="clockDate">Москва</div>
+            <div class="bento-clock-time" id="clockTime">--:--:--</div>
+          </div>
+        </div>
+
+        <!-- Центральная широкая карточка: интерактивный переключатель главных фактов -->
+        <div class="bento-card bento-center">
+          <div class="bento-slides" id="bentoSlides">
+            <div class="bento-slide is-current">
+              <div class="bento-quote">200&nbsp;млн&nbsp;₽ выручки за&nbsp;7&nbsp;лет в&nbsp;разных ролях: свои проекты, партнёрство и&nbsp;коммерческий директор.</div>
+              <div>
+                <div class="bento-meta-title">Масштаб</div>
+                <div class="bento-meta-sub">2020–2026</div>
+              </div>
+            </div>
+            <div class="bento-slide">
+              <div class="bento-quote">Создал с&nbsp;нуля и&nbsp;продал маркетинговое агентство «Атлант Медиа».</div>
+              <div>
+                <div class="bento-meta-title">Свой бизнес</div>
+                <div class="bento-meta-sub">Атлант Медиа · Exit</div>
+              </div>
+            </div>
+            <div class="bento-slide">
+              <div class="bento-quote">Запустил 10&nbsp;онлайн-школ в&nbsp;разных нишах и&nbsp;форматах работы.</div>
+              <div>
+                <div class="bento-meta-title">Онлайн-школы</div>
+                <div class="bento-meta-sub">10 запусков</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-nav">
+            <div class="bento-dots" id="bentoDots" role="tablist" aria-label="Слайды">
+              <button class="bento-dot-btn is-current" type="button" data-slide="0" aria-label="Факт 1"></button>
+              <button class="bento-dot-btn" type="button" data-slide="1" aria-label="Факт 2"></button>
+              <button class="bento-dot-btn" type="button" data-slide="2" aria-label="Факт 3"></button>
+            </div>
+            <div class="bento-arrows">
+              <button class="bento-arrow" type="button" id="bentoPrev" aria-label="Назад">
+                <svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+              </button>
+              <button class="bento-arrow" type="button" id="bentoNext" aria-label="Вперёд">
+                <svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая верхняя карточка: роли -->
+        <div class="bento-card bento-right-top">
+          <div>
+            <div class="bento-card-title">200&nbsp;млн&nbsp;₽</div>
+            <div class="bento-card-desc" id="roleDesc">Суммарная выручка в&nbsp;разных ролях за&nbsp;7&nbsp;лет.</div>
+          </div>
+          <div class="role-pills" id="rolePills">
+            <button class="role-pill is-selected" type="button" data-desc="Свои проекты: создал и продал агентство «Атлант Медиа» и собственные продукты.">Свои проекты</button>
+            <button class="role-pill" type="button" data-desc="Партнёрство: запуск 10 онлайн-школ и совместных проектов за долю.">Партнёрство</button>
+            <button class="role-pill" type="button" data-desc="Коммерческий директор: управление маркетингом и продажами под ключ.">Комдир</button>
+          </div>
+        </div>
+
+        <!-- Правая нижняя карточка: интерактивный блок с рамкой -->
+        <div class="bento-card bento-right-bottom">
+          <div>
+            <div class="bento-card-title">Опыт в&nbsp;цифрах</div>
+            <div class="bento-card-desc">Нажми на&nbsp;блок, чтобы переключить веху.</div>
+          </div>
+          <div class="frame-stage">
+            <div class="frame-box" id="milestoneBox" tabindex="0" role="button" aria-label="Переключить веху">
+              <span class="frame-handle tl"></span>
+              <span class="frame-handle tr"></span>
+              <span class="frame-handle bl"></span>
+              <span class="frame-handle br"></span>
+              <span id="milestoneText">10&nbsp;школ</span>
+              <span class="frame-tag" id="milestoneTag">запущено</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="edge-blur" aria-hidden="true"></div>
@@ -1155,15 +1563,76 @@
         if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeBox();
       });
 
-      // Expandable theses
-      document.querySelectorAll('.thesis-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = btn.closest('.thesis-item');
-          const open = item.classList.toggle('is-open');
-          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          setTimeout(onScroll, 180);
-          setTimeout(onScroll, 380);
+      // Live Moscow clock
+      const clockDate = document.getElementById('clockDate');
+      const clockTime = document.getElementById('clockTime');
+      function tickClock() {
+        const now = new Date();
+        const dateFmt = new Intl.DateTimeFormat('ru-RU', {
+          timeZone: 'Europe/Moscow',
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long'
+        }).format(now);
+        const timeFmt = new Intl.DateTimeFormat('ru-RU', {
+          timeZone: 'Europe/Moscow',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        }).format(now);
+        if (clockDate) clockDate.textContent = dateFmt.charAt(0).toUpperCase() + dateFmt.slice(1) + ' · МСК';
+        if (clockTime) clockTime.textContent = timeFmt;
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      // Bento center carousel
+      const slides = Array.from(document.querySelectorAll('#bentoSlides .bento-slide'));
+      const dotBtns = Array.from(document.querySelectorAll('#bentoDots .bento-dot-btn'));
+      let slideIdx = 0;
+
+      function showSlide(next) {
+        slideIdx = (next + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-current', i === slideIdx));
+        dotBtns.forEach((b, i) => b.classList.toggle('is-current', i === slideIdx));
+      }
+
+      document.getElementById('bentoPrev')?.addEventListener('click', () => showSlide(slideIdx - 1));
+      document.getElementById('bentoNext')?.addEventListener('click', () => showSlide(slideIdx + 1));
+      dotBtns.forEach((b) => b.addEventListener('click', () => showSlide(Number(b.dataset.slide))));
+
+      // Role pills interactive switcher
+      const roleDesc = document.getElementById('roleDesc');
+      document.querySelectorAll('#rolePills .role-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('#rolePills .role-pill').forEach((p) => p.classList.remove('is-selected'));
+          pill.classList.add('is-selected');
+          if (roleDesc) roleDesc.textContent = pill.dataset.desc;
         });
+      });
+
+      // Milestone interactive frame (Pumo-inspired)
+      const milestones = [
+        { text: '10 школ', tag: 'запущено' },
+        { text: 'Атлант Медиа', tag: 'создал и продал' },
+        { text: '7 лет', tag: 'с начала 2020' },
+        { text: '200 млн ₽', tag: 'выручки' }
+      ];
+      let mIdx = 0;
+      const mBox = document.getElementById('milestoneBox');
+      const mText = document.getElementById('milestoneText');
+      const mTag = document.getElementById('milestoneTag');
+      function nextMilestone() {
+        mIdx = (mIdx + 1) % milestones.length;
+        if (mText) mText.textContent = milestones[mIdx].text;
+        if (mTag) mTag.textContent = milestones[mIdx].tag;
+      }
+      mBox?.addEventListener('click', nextMilestone);
+      mBox?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextMilestone();
+        }
       });
     })();
   </script>
